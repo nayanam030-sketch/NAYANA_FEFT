@@ -1,0 +1,35 @@
+<html>
+    <head></head>
+    <body>
+        <form>
+        <h1>validation</h1>
+        <label>username</label>
+        <input type="text" name="u1" id="v1"><br><br>
+        <label>password</label>
+        <input type="password" name="p1" id="v2"><br><br>
+        <button type="button" onclick="login()">LOGIN</button>
+        <!-- we need to use type = button because to get the output if not used it will come and go the output . -->
+        <p id="result"></p>
+
+        <script>
+            function login(){
+                let u1=document.getElementById("v1").value;
+                let p1=document.getElementById("v2").value;
+
+                if(u1=="nayana" && p1=="123"){
+                    document.getElementById('result').innerHTML="Login successful!";
+                    document.getElementById('result').style.color="green";
+                }
+                else{
+                    document.getElementById('result').innerHTML="Login failed!";
+                    document.getElementById('result').style.color="red";
+                }
+
+            }
+        </script>
+     
+        </form>
+        </body>
+
+        
+</html>

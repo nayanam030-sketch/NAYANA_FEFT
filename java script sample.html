@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <title> JS </title>
+        <style>
+            button{
+                background-color:blue;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>JavaScript Sample</h1>
+        <button onclick="alert('Button clicked!')">inline js </button>
+        <!--onclick is an event handler that is triggered when the button is clicked.
+        The alert() function displays a dialog box with a specified message and an OK button.-->
+
+        <button>internal js</button>
+        <script>
+            let a=100;
+            let b=200;
+            console.log(a);
+            document.writeln(a);
+            document.writeln(b);
+            document.writeln("sum of a and b is: " + (a + b));
+            document.writeln(a==b);
+            document.writeln(a===b);
+
+            if(a==b){
+                document.writeln("a and b are equal");
+            }
+            else{
+                document.writeln("a and b are not equal");
+            }
+
+
+            for(let i=0; i<10; i++){
+                document.writeln(i);
+            }
+
+
+            let n=1;
+            while(n<=10){
+                document.writeln(n);
+                 n++;
+            }
+
+
+            let m=1;
+            do{
+                document.writeln(m);
+                 m++;
+            }while(m<=10);
+
+
+        //  <!--user input-->
+         let x=Number(prompt("Enter a number: "));
+         let y=Number(prompt("Enter another number: "));
+         document.writeln("sum of x and y is : " + (x + y));
+
+         </script>
+        <!-- internal and external js we use functions concept -->
+        
+    </body>
+</html>

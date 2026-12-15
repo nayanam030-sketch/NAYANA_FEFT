@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Grading System</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: lightblue;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+  padding: 25px;
+  background: white;
+  text-align: center;
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+button {
+  background: blue;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 15px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Grading System</h2>
+
+  <input type="text" id="name" placeholder="Enter student name">
+  <input type="number" id="marks" placeholder="Enter marks (0 to 100)">
+  <button onclick="showResult()">Get Grade</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function getGrade(marks) {
+  if (marks > 90) return "A+";
+  else if (marks > 85) return "A";
+  else if (marks > 80) return "B+";
+  else if (marks > 75) return "B";
+  else if (marks >= 50) return "C";
+  else return "Fail";
+}
+
+function showResult() {
+  var name = document.getElementById("name").value;
+  var marks = parseFloat(document.getElementById("marks").value);
+  var result = document.getElementById("result");
+
+  if (name === "") {
+    name = "Student";
+  }
+
+  if (isNaN(marks) || marks < 0 || marks > 100) {
+    result.innerHTML = "Please enter valid marks between 0 and 100.";
+    return;
+  }
+
+  var grade = getGrade(marks);
+
+  if (grade === "Fail") {
+    result.innerHTML = name + " scored " + marks + ". Grade: Fail";
+  } else {
+    result.innerHTML = name + " scored " + marks + ". Grade: " + grade;
+  }
+}
+</script>
+
+</body>
+</html>
